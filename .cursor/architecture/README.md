@@ -16,6 +16,7 @@ ADRs for **express-storage-server-template** (storage-express) and apps created 
 10. [010 – No SQL functions](./010-no-sql-functions.md) — tables, indexes, grants, RLS only; `updated_at` in CRUD.
 11. [011 – Storage data plane](./011-storage-api-split.md) — storage owns Postgres; invoke whitelist from `src/data` barrels; adding a table.
 12. [012 – Dispatcher exposed endpoints](./012-dispatcher-exposed-endpoints.md) — gateway path catalog rows per project.
+13. [013 – Security baseline](./013-security-baseline.md) — loopback bind, no CORS, fail-closed timing-safe storage secret, body limits, generic errors.
 
 ## How to use
 

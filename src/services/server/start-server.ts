@@ -10,7 +10,7 @@ type ServerConfig = {
  * Starts the Express HTTP listener.
  */
 export const startServer = (app: Express, config: ServerConfig): void => {
-  const { port, environment, host = '0.0.0.0' } = config;
+  const { port, environment, host = '127.0.0.1' } = config;
 
   app.listen(port, host, () => {
     console.log('');
