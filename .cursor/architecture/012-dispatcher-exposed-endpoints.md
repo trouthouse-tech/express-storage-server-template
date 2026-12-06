@@ -23,3 +23,9 @@ ON CONFLICT (id) DO NOTHING;
 ```
 
 - Paths must sit under the owning service's `pathPrefix` (`/api/storage` for storage, `/api/data` for the API); the project dispatcher drops rows that do not (express template ADR 012).
+
+## Generated API routes (Code Control, 2026-12)
+
+- The Dispatcher delivery's seed also lists every table's generated API routes for `{project}-api`: `GET` and `POST /api/data/{table-folder}`, and `GET`, `PATCH` and `DELETE /api/data/{table-folder}/:id` (ids `{project}-api-{folder}-{list|create|get|update|delete}`, sort_order from 1000).
+- Later tables arrive through a numbered `migrations/NNN_expose_api_routes_v{version}.sql` that Code Control adds to the storage API update (or, for hand-written repos, to the Data model change PR). It inserts new rows with `ON CONFLICT (project_id, method, path) DO UPDATE SET enabled = true` and sets `enabled = false` on the rows of removed tables; rows are never deleted.
+- `:id` segments match one path segment, in the main gateway and in the project dispatcher (express template ADR 012).
