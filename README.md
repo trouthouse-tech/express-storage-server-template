@@ -14,7 +14,7 @@ cd my-product-storage-express-server
 npm install
 cp .env.example .env          # set DATABASE_URL and STORAGE_DISPATCHER_SECRET
 createdb my_product
-npm run db:apply-migrations   # fresh database: applies every file in migrations/
+npm run db:apply-migrations   # applies every pending file in migrations/ (tracked in schema_migrations)
 npm run dev                   # http://127.0.0.1:3080
 ```
 
@@ -41,11 +41,11 @@ curl -X POST http://127.0.0.1:3080/api/storage/v1/invoke \
 2. `src/model/{entity}/index.ts` and `export type * from './{entity}'` in `src/model/index.ts`.
 3. `src/data/{table}/` with one function per file (`pool: Pool` first) and an `index.ts` barrel.
 4. Register the barrel in `src/services/storage/build-storage-operation-registry.ts` and the table in `src/services/storage/seed-table-names.ts`.
-5. `npm run db:apply-migrations -- 0NN`, restart, then invoke the new operations.
+5. `npm run db:apply-migrations`, restart, then invoke the new operations.
 
 ## Migrations
 
-`npm run db:apply-migrations` applies every file in `migrations/` in order; on an existing database always pass prefixes: `npm run db:apply-migrations -- 003 004`.
+`npm run db:apply-migrations` applies every file in `migrations/` that is not yet recorded in `schema_migrations`, in order. `-- --status` (or `--status --json`) lists applied and pending files; `-- --baseline` records every file as applied on a database built before tracking; `-- 003 004` re-runs exactly those files. See [ADR 011](.cursor/architecture/011-storage-api-split.md).
 
 ## Layout
 
